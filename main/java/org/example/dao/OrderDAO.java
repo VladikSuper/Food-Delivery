@@ -36,7 +36,7 @@ public class OrderDAO {
 
     public List<Order> findByUserId(Long userId) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.createQuery("from Order o where o.user.id = :userId", Order.class)
+            return session.createQuery("SELECT DISTINCT o from Order o JOIN FETCH o.items i JOIN FETCH i.dish where o.user.id = :userId", Order.class)
                     .setParameter("userId", userId)
                     .list();
         }
