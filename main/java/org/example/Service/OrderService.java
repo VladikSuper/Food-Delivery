@@ -1,6 +1,6 @@
 package org.example.Service;
 
-import org.example.*;
+import org.example.Entity.*;
 import org.example.dao.DishDAO;
 import org.example.dao.OrderDAO;
 import org.example.dao.RestaurantDAO;

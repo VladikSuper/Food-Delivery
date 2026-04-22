@@ -1,8 +1,12 @@
 package org.example;
 
+import org.example.Entity.Dish;
+import org.example.Entity.Restaurant;
+import org.example.Entity.User;
 import org.example.dao.*;
 import org.example.Service.OrderService;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,18 +21,28 @@ public class Main {
 
         try {
             User user = User.builder()
-                    .name("Ivan")
-                    .email("ivan@example.com")
+                    .name("Rita")
+                    .email("Rita@example.com")
+                    .address("Gagarina 17")
                     .build();
             userDAO.save(user);
             System.out.println("Пользователь сохранен с ID: " + user.getId());
 
             Restaurant rest = Restaurant.builder()
-                    .name("Burger King")
+                    .name("Mak.by")
+                    .menu( new ArrayList<Dish>())
                     .build();
 
-            Dish dish1 = Dish.builder().name("Whopper").price(15.0).restaurant(rest).build();
-            Dish dish2 = Dish.builder().name("Fries").price(5.0).restaurant(rest).build();
+            Dish dish1 = Dish.builder()
+                    .name("Whopper Mak.by")
+                    .price(15.0)
+                    .restaurant(rest)
+                    .build();
+            Dish dish2 = Dish.builder()
+                    .name("Fries Mak.by")
+                    .price(5.0)
+                    .restaurant(rest)
+                    .build();
 
             rest.getMenu().add(dish1);
             rest.getMenu().add(dish2);
@@ -40,8 +54,8 @@ public class Main {
             Long friesId = dishDAO.findAll().get(1).getId();
 
             Map<Long, Integer> basket = new HashMap<>();
-            basket.put(whopperId, 2); // 2 Воппера
-            basket.put(friesId, 1);   // 1 Картошка
+            basket.put(whopperId, 2); // 2 Вопер Mak.by
+            basket.put(friesId, 1);   // 1 Картошка Mak.by
 
             orderService.createOrder(user.getId(), rest.getId(), basket);
             System.out.println("Заказ успешно оформлен!");

@@ -1,9 +1,8 @@
 package org.example.dao;
 
-import org.example.Dish;
 import org.example.Exception.ResourceNotFoundException;
 import org.example.HibernateUtil;
-import org.example.Restaurant;
+import org.example.Entity.Restaurant;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;

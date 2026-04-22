@@ -3,7 +3,7 @@ package org.example.dao;
 import org.example.Exception.ResourceNotFoundException;
 
 import org.example.HibernateUtil;
-import org.example.User;
+import org.example.Entity.User;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -16,20 +16,22 @@ public class UserDAO {
     public void save(User user) {
         Transaction transaction = null;
         try( Session session = HibernateUtil.getSessionFactory().openSession()) {
-            transaction = session.beginTransaction();
+            try {
+                transaction = session.beginTransaction();
 
-            session.persist(user);
+                session.persist(user);
 
-            transaction.commit();
-        }
-        catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
+                transaction.commit();
+            } catch (Exception e) {
+                if (transaction != null) {
+                    transaction.rollback();
+                }
+                System.err.println(e.getMessage());
             }
-
+        }catch (Exception e) {
             System.err.println(e.getMessage());
-        }
 
+        }
     }
 
     public User findByID(Long id) {
@@ -41,6 +43,14 @@ public class UserDAO {
             }
 
             return  user;
+        }
+    }
+
+    public User findByEmail(String email) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery("from User where email = :email", User.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
         }
     }
 
