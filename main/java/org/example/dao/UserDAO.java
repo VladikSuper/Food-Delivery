@@ -3,7 +3,7 @@ package org.example.dao;
 import org.example.Exception.ResourceNotFoundException;
 
 import org.example.HibernateUtil;
-import org.example.User;
+import org.example.Entity.User;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -43,6 +43,14 @@ public class UserDAO {
             }
 
             return  user;
+        }
+    }
+
+    public User findByEmail(String email) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            return session.createQuery("from User where email = :email", User.class)
+                    .setParameter("email", email)
+                    .uniqueResult();
         }
     }
 

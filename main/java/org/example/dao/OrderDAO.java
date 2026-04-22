@@ -2,7 +2,7 @@ package org.example.dao;
 
 import org.example.Exception.ResourceNotFoundException;
 import org.example.HibernateUtil;
-import org.example.Order;
+import org.example.Entity.Order;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;

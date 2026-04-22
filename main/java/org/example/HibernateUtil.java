@@ -2,6 +2,7 @@ package org.example;
 
 import lombok.Getter;
 
+import org.example.Entity.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 

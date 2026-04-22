@@ -1,4 +1,4 @@
-package org.example;
+package org.example.Entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -19,30 +19,28 @@ import javax.persistence.FetchType;
 import javax.persistence.Id;
 
 @Entity
-@Table(name = "order_items")
+@Table(name = "dishes")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@ToString(exclude = {"order", "dish"})
-public class OrderItem {
+@ToString(exclude = "restaurant") // Исключаем ресторан из toString
+public class Dish {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "order_id", nullable = false)
-    private Order order;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "dish_id", nullable = false)
-    private Dish dish;
+    @Column(nullable = false)
+    private String name;
 
     @Column(nullable = false)
-    private Integer quantity;
+    private Double price;
 
-    @Column(name = "price_at_purchase", nullable = false)
-    private Double priceAtPurchase;
+    private Integer calories;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private Restaurant restaurant;
 }

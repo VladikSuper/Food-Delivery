@@ -1,6 +1,6 @@
 package org.example.dao;
 
-import org.example.Dish;
+import org.example.Entity.Dish;
 import org.example.Exception.ResourceNotFoundException;
 import org.example.HibernateUtil;
 

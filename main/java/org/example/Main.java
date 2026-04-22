@@ -1,5 +1,8 @@
 package org.example;
 
+import org.example.Entity.Dish;
+import org.example.Entity.Restaurant;
+import org.example.Entity.User;
 import org.example.dao.*;
 import org.example.Service.OrderService;
 
